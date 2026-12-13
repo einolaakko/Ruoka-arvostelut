@@ -20,9 +20,9 @@ def get_classes(item_id):
     return db.query(sql, [item_id])
 
 
-def add_item(title, description, stars, user_id, classes):
-    sql = "INSERT INTO items (title, description, stars, user_id) VALUES (?, ?, ?, ?)"
-    db.execute(sql, [title, description, stars, user_id])
+def add_item(title, description, tahdet, user_id, classes):
+    sql = "INSERT INTO items (title, description, tahdet, user_id) VALUES (?, ?, ?, ?)"
+    db.execute(sql, [title, description, tahdet, user_id])
     item_id = db.last_insert_id()
     add_classes(item_id, classes)
     return item_id
@@ -38,7 +38,7 @@ def get_items(page, page_size):
 
 
 def get_item(item_id):
-    sql = """SELECT items.id, items.title, items.description, items.stars,
+    sql = """SELECT items.id, items.title, items.description, items.tahdet,
                     users.id user_id, users.username
              FROM items JOIN users ON items.user_id = users.id
              WHERE items.id = ?"""
@@ -46,9 +46,9 @@ def get_item(item_id):
     return result[0] if result else None
 
 
-def update_item(item_id, title, description, stars, classes):
-    sql = "UPDATE items SET title = ?, description = ?, stars = ? WHERE id = ?"
-    db.execute(sql, [title, description, stars, item_id])
+def update_item(item_id, title, description, tahdet, classes):
+    sql = "UPDATE items SET title = ?, description = ?, tahdet = ? WHERE id = ?"
+    db.execute(sql, [title, description, tahdet, item_id])
     db.execute("DELETE FROM item_classes WHERE item_id = ?", [item_id])
     add_classes(item_id, classes)
 
